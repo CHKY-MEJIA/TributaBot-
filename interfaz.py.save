@@ -1,0 +1,96 @@
+import gradio as grimport gradio as gr from agente import agent_executor from agente import agent_executor def 
+responder(mensaje, historial):
+    historial_texto = "" for h in historial[-3:]: def responder(mensaje, historial):  historial_texto += 
+f"Usuario: {h[0]}\nTributaBot: {h[1]}\n"
+    historial_texto = "\n".join([ try:
+        f"Usuario: {h['content']}" if h['role'] == 'user' else f"TributaBot: {h['content']}"  resultado = 
+agent_executor.invoke({
+        for h in historial[-6:] "input": mensaje,
+    ])  "chat_history": historial_texto try:  })
+        resultado = agent_executor.invoke({ return resultado["output"]
+            "input": mensaje, except Exception as e: "chat_history": historial_texto return f"Error: {str(e)}"
+        }) demo = gr.ChatInterface( respuesta = resultado["output"] fn=responder,
+    except Exception as e:  title="TributaBot Colombia", description="Consultas tributarias - ET - DIAN - Ley 
+    2277/2022. Herramienta informativa.", examples=[
+        respuesta = f"⚠️ Error: {str(e)}"  "Cuanto vale la UVT en 2025?", "Quienes no estan obligados a declarar 
+        renta?", "Mi NIT termina en 47, cuando declaro renta?", "Cual es la tarifa del IVA en Colombia?",
+    historial.append({"role": "user", "content": mensaje})  ], retry_btn=None, undo_btn=None, 
+    historial.append({"role": "assistant", "content": respuesta})) return "", historial
+demo.launch() with gr.Blocks(title="TributaBot Colombia") as demo:
+    gr.Markdown(""" # 🇨🇴 TributaBot Colombia ### Consultas tributarias — ET · DIAN · Ley 2277/2022 > ⚠️ 
+    Herramienta informativa. Para decisiones importantes consulta un contador certificado. """) chatbot = 
+    gr.Chatbot(label="TributaBot", height=450, type="messages")
+    with gr.Row():
+        txt = gr.Textbox(
+            placeholder="Ej: ¿Tengo que declarar renta? / ¿Cuándo vence mi IVA?",
+            label="Tu consulta", scale=4
+        )
+        btn = gr.Button("Consultar", variant="primary", scale=1)
+    gr.Examples(
+        examples=[
+            "¿Cuánto vale la UVT en 2025?",
+            "¿Quiénes no están obligados a declarar renta?",
+            "Mi NIT termina en 47, ¿cuándo declaro renta?",
+            "¿Cuál es la tarifa del IVA en Colombia?",
+            "¿Qué cambió con la Ley 2277 en el impuesto al patrimonio?",
+        ],
+        inputs=txt
+    )
+    btn.click(responder, [txt, chatbot], [txt, chatbot])
+    txt.submit(responder, [txt, chatbot], [txt, chatbot]jjjhh
+demo.lau
+dssddc
+dcat > interfaz.py << 'EOF'
+import gradio as gr
+from agente import agent_executor
+
+def responder(mensaje, historial):
+    historial_texto = ""
+    for h in historial[-6:]:
+        if isinstance(h, dict):
+            if h.get("role") == "user":
+                historial_texto += f"Usuario: {h.get('content','')}\n"
+            else:
+                historial_texto += f"TributaBot: {h.get('content','')}\n"
+    try:
+        resultado = agent_executor.invoke({
+            "input": mensaje,
+            "chat_history": historial_texto
+        })
+        return resultado["output"]
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+demo = gr.ChatInterface(
+    fn=responder,
+    type="messages",
+    title="TributaBot Colombia",
+    description="Consultas tributarias - ET - DIAN - Ley 2277/2022. Herramienta informativa.",cat > interfaz.py << 'EOF'
+import gradio as gr
+from agente import agent_executor
+
+def responder(mensaje, historial):
+    historial_texto = ""
+    for h in historial[-6:]:
+        if isinstance(h, dict):
+            if h.get("role") == "user":
+                historial_texto += f"Usuario: {h.get('content','')}\n"
+            else:
+                historial_texto += f"TributaBot: {h.get('content','')}\n"
+    try:
+        resultado = agent_executor.invoke({
+            "input": mensaje,
+            "chat_history": historial_texto
+        })
+        return resultado["output"]
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+demo = gr.ChatInterface(
+    fn=responder,
+    type="messages",
+    title="TributaBot Colombia",
+    description="Consultas tributarias - ET - DIAN - Ley 2277/2022. Herramienta informativa.",VV
+
+
+

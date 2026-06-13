@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+docs/faiss_index/
+docs/et_completo.txt
+venv/
+.DS_Store
